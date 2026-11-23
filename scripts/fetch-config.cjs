@@ -29,7 +29,8 @@ function get(url, redirects = 0) {
     for (const a of assets) {
       const js = await get(HOST + a)
       url = url || (js.match(/https:\/\/[a-z0-9]{18,}\.supabase\.co/) || [])[0] || ''
-      key = key || (js.match(/eyJ[\w-]{20,}\.eyJ[\w-]{40,}\.[\w-]{20,}/) || [])[0] || ''
+      // The new-style publishable key (sb_publishable_…) first; the legacy JWT anon key only for old deployments.
+      key = key || (js.match(/sb_publishable_[\w-]{20,}/) || [])[0] || (js.match(/eyJ[\w-]{20,}\.eyJ[\w-]{40,}\.[\w-]{20,}/) || [])[0] || ''
       if (url && key) break
     }
   }
